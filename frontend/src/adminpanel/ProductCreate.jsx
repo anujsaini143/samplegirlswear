@@ -59,6 +59,9 @@ export default function ProductCreate() {
                         </a>
                     </div>
                     <div className='lg:col-span-3 md:col-span-2'>
+                        <div className="flex items-center justify-end px-5">
+                            <a href="/allpaneroute"><button className='p-2 bg-gray-400 rounded text-white cursor-pointer'>View To Back</button></a>
+                        </div>
                         <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow space-y-4">
 
                             <div className="grid md:grid-cols-2 grid-cols-1  gap-4">

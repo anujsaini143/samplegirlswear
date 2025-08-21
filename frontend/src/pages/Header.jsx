@@ -30,8 +30,8 @@ export default function Header() {
               <span> <a href="/kurtaset">Kurti set</a></span>
               <span> <a href="/accerices">Accessories</a></span>
               <span className='text-orange-600'> <a href="/sudhatigold">Techbro24 Gold</a></span>
-              <span> <a href="/sarktanksale">Shark Tank Sale</a></span>
-              <button className=' uppercase border p-2 rounded border-gray-300'> <a href="/productcreate">Admin Panel</a></button>
+              <span> <a href="/sarktanksale">Tech Tank Sale</a></span>
+              <button className=' uppercase border p-2 rounded border-gray-300'> <a href="/allpaneroute">Admin Panel</a></button>
             </div>
             <div className='flex items-center gap-3'>
               <IoSearchSharp className='cursor-pointer' onClick={() => setActive(true)} size={20} />
@@ -91,12 +91,12 @@ export default function Header() {
             </div>
           </div>
           <div className='text-orange-600 border-b border-gray-200 p-2'> <a href="/sudhatigold">Sudathi Gold</a></div>
-          <div className='p-2 border-b border-gray-200'> <a href="/sarktanksale">Shark Tank Sale</a></div>
+          <div className='p-2 border-b border-gray-200'> <a href="/sarktanksale">Tech Tank Sale</a></div>
           <div className="grid grid-cols-2">
             <div className="flex border p-2  z-50 justify-between w-full items-center">
               <div className='flex gap-2 items-center' onClick={() => setActive1(true)}><FaUserTie size={25} />LogIn</div>
             </div>
-            <a href="/productcreate">
+            <a href="/allpaneroute">
               <div className="flex border p-2  z-50 justify-between w-full items-center">
                 <div className='flex gap-2 items-center' onClick={() => setOpen2(false)}><MdAdminPanelSettings size={25} />Admin Panel</div>
               </div>

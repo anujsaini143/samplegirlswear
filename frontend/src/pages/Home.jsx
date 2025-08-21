@@ -6,57 +6,58 @@ import Header from './Header'
 import { ReactTyped } from 'react-typed'
 import axios from 'axios'
 import Addtocart from '../component/Addtocart'
-
+import { motion } from "framer-motion";
 export default function Home({ setActive2 }) {
   const [open, setOpen] = useState(false);
   const [products, setProducts] = useState([]);
   const [products1, setProducts1] = useState([]);
   const [products2, setProducts2] = useState([]);
   const [products3, setProducts3] = useState([]);
+  const [images1, setImages1] = useState([]);
+  const [topCategories, setTopCategories] = useState([]);
+  const [SareesOfIndia, setSareesOfIndia] = useState([]);
+  const [theSareeStore, setTheSareeStore] = useState([]);
+  const [bestsellingSarees, setBestsellingSarees] = useState([]);
+  const [shopByOccasions, setShopByOccasions] = useState([]);
+  const [ethnicStore, setEthnicStore] = useState([]);
+  const [trendingNow, setTrendingNow] = useState([]);
   useEffect(() => {
     const fetchapi = async () => {
       try {
         const res = await axios.get(`http://localhost:5000/api/products?category=Saree`)
         setProducts(res.data)
+        const res1 = await axios.get(`http://localhost:5000/api/products?category=SilkSaree`)
+        setProducts1(res1.data)
+        const res2 = await axios.get(`http://localhost:5000/api/products?category=Kurti`)
+        setProducts2(res2.data)
+        const res3 = await axios.get(`http://localhost:5000/api/products?category=Accessories`)
+        setProducts3(res3.data)
+        const res4 = await axios.get(`http://localhost:5000/api/home?category1=topbanner`)
+        setImages1(res4.data.homeData)
+        const res5 = await axios.get(`http://localhost:5000/api/home?category1=TopCategoriesimages`)
+        setTopCategories(res5.data.homeData)
+        const res6 = await axios.get(`http://localhost:5000/api/home?category1=SareesOfIndiabanner`)
+        setSareesOfIndia(res6.data.homeData)
+        const res7 = await axios.get(`http://localhost:5000/api/home?category1=TheSareeStoreimages`)
+        setTheSareeStore(res7.data.homeData)
+        const res8 = await axios.get(`http://localhost:5000/api/home?category1=BestsellingSareesbanner`)
+        setBestsellingSarees(res8.data.homeData)
+        const res9 = await axios.get(`http://localhost:5000/api/home?category1=ShopByOccasionsimages`)
+        setShopByOccasions(res9.data.homeData)
+        const res10 = await axios.get(`http://localhost:5000/api/home?category1=EthnicStorebanner`)
+        setEthnicStore(res10.data.homeData)
+        const res11 = await axios.get(`http://localhost:5000/api/home?category1=TrendingNowbanner`)
+        setTrendingNow(res11.data.homeData)
       } catch (err) {
         console.log("axios error", err)
       }
     }
     fetchapi();
   }, [])
-  useEffect(() => {
-    const fetchapi1 = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5000/api/products?category=SilkSaree`)
-        setProducts1(res.data)
-      } catch (err) {
-        console.log("axios error", err)
-      }
-    }
-    fetchapi1();
-  }, [])
-  useEffect(() => {
-    const fetchapi2 = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5000/api/products?category=Kurti`)
-        setProducts2(res.data)
-      } catch (err) {
-        console.log("axios error", err)
-      }
-    }
-    fetchapi2();
-  }, [])
-  useEffect(() => {
-    const fetchapi3 = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5000/api/products?category=Accessories`)
-        setProducts3(res.data)
-      } catch (err) {
-        console.log("axios error", err)
-      }
-    }
-    fetchapi3();
-  }, [])
+  const path = [
+    '/saree',
+    '/kurtaset',
+  ]
   return (
     <>
       <div className='bg-[rgba(9,49,116,1)] z-50 mb-5  py-2'>
@@ -66,31 +67,31 @@ export default function Home({ setActive2 }) {
       </div>
       <Header />
       <a href="saree">
-        <div className='max-w-7xl mx-auto  mt-8 mb-3'>
-          <img className='md:flex hidden' src="/images/banner.png" alt="" />
+        <motion.div initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className='max-w-7xl mx-auto  mt-8 mb-3'>
+          {
+            images1.map((img) => (
+              <img className='md:flex hidden' src={`http://localhost:5000/uploads/${img.topbanner}`} alt="" />
+            ))
+          }
           <img className='md:hidden flex' src="https://sudathi.com/cdn/shop/files/Bestselling-Saree---mobile-banner-1-compressed.jpg?v=1743257371&width=2000" alt="" />
-        </div>
+        </motion.div>
       </a>
       <Container>
         <h1 className='font-semibold text-center md:text-[40px]'>Top Categories</h1>
-        <div className="grid lg:grid-cols-4 px-4 my-4 grid-cols-2 gap-2">
-          <div>
-            <a href="/saree">
-              <img src="https://sudathi.com/cdn/shop/files/Homepage-compressed_f212e1f8-c64a-4ff2-98fb-e6570882757a.jpg?v=1743258487&width=500" alt="" />
-            </a>
-          </div>
-          <div>
-            <a href="/kurtaset">
-              <img src="https://sudathi.com/cdn/shop/files/KurtaSetTopCategories.jpg?v=1740753923&width=500" alt="" />
-            </a>
-          </div>
-          <div className='hidden md:flex'>
-            <img src="https://sudathi.com/cdn/shop/files/image-3-compressed_8c8e6c44-6808-45ae-88ce-ad027f25514b.jpg?v=1736590744&width=500" alt="" />
-          </div>
-          <div className='hidden md:flex'>
-            <img src="https://sudathi.com/cdn/shop/files/Shapewear_Top_Categories.jpg?v=1739258238&width=500" alt="" />
-          </div>
-        </div>
+
+        <motion.div initial={{ opacity: 0, y: -40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 4 }} className="grid lg:grid-cols-4 px-4 my-4 grid-cols-2 gap-2">
+          {
+            topCategories.map((img, index) => (
+
+              <div key={index}>
+                <a href={path[index] || "#"}>
+                  <img src={`http://localhost:5000/uploads/${img.TopCategoriesimages}`} alt="" />
+                </a>
+              </div>
+            ))
+          }
+        </motion.div>
+
       </Container>
       <div className="bg-[rgba(9,49,166,1)] max-w-7xl mx-auto">
         <img className='md:flex hidden' src="/images/threeicon.jpeg" alt="" />
@@ -100,13 +101,18 @@ export default function Home({ setActive2 }) {
         <h1 className='font-semibold my-3 text-center md:text-[40px]'>Sarees Of India</h1>
       </Container>
       <a href="/silksareesale">
-        <div className='w-full max-w-7xl mx-auto'>
-          <img className='' src="https://sudathi.com/cdn/shop/files/Summer-Saree-1-compressed_1.jpg?v=1743251050&width=3840" alt="" />
+        <motion.div initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 2 }} className='w-full max-w-7xl mx-auto'>
+          {
+            SareesOfIndia.map((img) => (
+              <img className='' src={`http://localhost:5000/uploads/${img.SareesOfIndiabanner}`} alt="" />
+            ))
+          }
+
           {/* <img className='md:hidden flex' src="https://sudathi.com/cdn/shop/files/Bestselling-Saree---mobile-banner-1-compressed.jpg?v=1743257371&width=2000" alt="" /> */}
-        </div>
+        </motion.div>
       </a>
       <Container>
-        <div className="my-3 px-3 flex no-scrollbar items-center overflow-y-auto gap-3">
+        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="my-3 px-3 flex no-scrollbar items-center overflow-y-auto gap-3">
 
           {
             products.map((item) => (
@@ -122,7 +128,7 @@ export default function Home({ setActive2 }) {
                 </div>
                 <div className="p-2">
                   <div className='text-[12px] line-clamp-1 md:text-[18px]'>{item.title}</div>
-                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>${item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>$ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
+                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>₹{item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>₹ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
                 </div>
               </div>
             ))
@@ -270,38 +276,36 @@ export default function Home({ setActive2 }) {
               <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>$4,070</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>$ 1,099</span><span className='font-semibold text-[8px] md:text-[18px]'>-73%</span></div>
             </div>
           </div> */}
-        </div>
+        </motion.div>
         <h1 className=' text-center'><button className='bg-[rgba(9,49,116,1)] py-3 w-full md:w-[200px] px-5 text-white'>VIEW ALL</button></h1>
         <h1 className='font-semibold text-center md:text-[40px]'>The Saree Store</h1>
         <div className="grid grid-cols-2  lg:grid-cols-4 gap-2">
-          <div>
-            <img src="https://sudathi.com/cdn/shop/files/Paithani_Sarees_fecc40c3-3ee2-49fa-8924-ffb96bba4339.jpg?v=1740732502&width=3200" alt="" />
-          </div>
-          <div>
-            <img src="https://sudathi.com/cdn/shop/files/Readt_To_Wear_Sarees.jpg?v=1740732533&width=3200" alt="" />
-          </div>
-          <div>
-            <img src="https://sudathi.com/cdn/shop/files/Kanjivaram_Sarees.jpg?v=1740732595&width=3200" alt="" />
-          </div>
-          <div>
-            <img src="https://sudathi.com/cdn/shop/files/Swarovski_Sarees.jpg?v=1740732571&width=3200" alt="" />
-          </div>
+          {
+            theSareeStore.map((img) => (
+              <motion.div initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
+                <img src={`http://localhost:5000/uploads/${img.TheSareeStoreimages}`} alt="" />
+              </motion.div>
+            ))
+          }
+
         </div>
       </Container>
       <Container>
         <h1 className='font-semibold my-3 text-center md:text-[40px]'>Bestselling Sarees</h1>
       </Container>
       <a href="/silksareesale">
-        <div className='max-w-7xl mx-auto'>
-          <img className='' src="https://sudathi.com/cdn/shop/files/SSS_M.jpg?v=1743253532&width=3840" alt="" />
-          {/* <img className='md:hidden flex' src="https://sudathi.com/cdn/shop/files/Bestselling-Saree---mobile-banner-1-compressed.jpg?v=1743257371&width=2000" alt="" /> */}
-        </div>
-      </a>
+        <motion.div initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} transition={{duration:1}} className='max-w-7xl mx-auto'>
+          {
+            bestsellingSarees.map((img) => (
+              <img src={`http://localhost:5000/uploads/${img.BestsellingSareesbanner}`} alt="" />
+            ))
+          }
 
+          {/* <img className='md:hidden flex' src="https://sudathi.com/cdn/shop/files/Bestselling-Saree---mobile-banner-1-compressed.jpg?v=1743257371&width=2000" alt="" /> */}
+        </motion.div>
+      </a>
       <Container>
         <div className="my-3 px-3 flex no-scrollbar items-center overflow-y-auto gap-3">
-
-
           {
             products1.map((item) => (
               <div className='shadow lg:w-[22%] w-[40%] shrink-0 rounded group '>
@@ -316,7 +320,7 @@ export default function Home({ setActive2 }) {
                 </div>
                 <div className="p-2">
                   <div className='text-[12px] line-clamp-1 md:text-[18px]'>{item.title}</div>
-                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>${item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>$ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
+                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>₹{item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>₹ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
                 </div>
               </div>
             ))
@@ -491,37 +495,34 @@ export default function Home({ setActive2 }) {
       <Container>
         <h1 className='font-semibold text-center md:text-[40px]'>Shop By Occasions</h1>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-          <a href="/saree">
-            <div>
-              <img src="https://sudathi.com/cdn/shop/files/Daily_Wear_Sarees.jpg?v=1740735403&width=3200" alt="" />
-            </div>
-          </a>
-          <a href="/saree">
-            <div>
-              <img src="https://sudathi.com/cdn/shop/files/Office_Sarees.jpg?v=1740735400&width=3200" alt="" />
-            </div>
-          </a>
-          <a href="/saree">
-            <div>
-              <img src="https://sudathi.com/cdn/shop/files/Party_Wear_Sarees.jpg?v=1740735410&width=3200" alt="" />
-            </div>
-          </a>
-          <a href="/saree">
-            <div>
-              <img src="https://sudathi.com/cdn/shop/files/2-compressed_fedd58dc-6d8d-4b71-9c8e-e530e4982927.jpg?v=1743251584&width=3200" alt="" />
-            </div>
-          </a>
+          {
+            shopByOccasions.map((img) => (
+              <a href="/saree">
+                <div>
+                  <img src={`http://localhost:5000/uploads/${img.ShopByOccasionsimages}`} alt="" />
+                </div>
+              </a>
+            ))
+          }
+
         </div>
       </Container>
 
       <Container>
         <h1 className='font-semibold my-3 text-center md:text-[40px]'>Ethnic Store</h1>
       </Container>
-      <a href="/kurtaset">
-        <div className='max-w-7xl mx-auto'>
-          <img className='' src="https://sudathi.com/cdn/shop/files/Kurta-sets-1-compressed.jpg?v=1743257408&width=3840" alt="" />
-        </div>
-      </a>
+      <div>
+        {
+          ethnicStore.map((img) => (
+            <a href="/kurtaset">
+              <div className='max-w-7xl mx-auto'>
+                <img src={`http://localhost:5000/uploads/${img.EthnicStorebanner}`} alt="" />
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
 
       <Container>
         <div className="my-3 px-3 flex items-center no-scrollbar overflow-y-auto gap-3">
@@ -540,7 +541,7 @@ export default function Home({ setActive2 }) {
                 </div>
                 <div className="p-2">
                   <div className='text-[12px] md:text-[18px] line-clamp-1'>{item.title}</div>
-                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>${item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>$ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
+                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>₹{item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>₹ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
                 </div>
               </div>
             ))
@@ -713,11 +714,18 @@ export default function Home({ setActive2 }) {
       <Container>
         <h1 className='font-semibold my-3 text-center md:text-[40px]'>Trending Now</h1>
       </Container>
-      <a href="/sarktanksale">
-        <div className='max-w-7xl mx-auto'>
-          <img className='' src="https://sudathi.com/cdn/shop/files/Sudathi-Gold---Desktop-banner-compressed.jpg?v=1743425657&width=3840" alt="" />
-        </div>
-      </a>
+      <div>
+        {
+          trendingNow.map((img) => (
+            <a href="/sarktanksale">
+              <div className='max-w-7xl mx-auto'>
+                <img src={`http://localhost:5000/uploads/${img.TrendingNowbanner}`} alt="" />
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
 
       <Container>
         <div className="my-3 px-3 flex items-center no-scrollbar overflow-y-auto gap-3">
@@ -736,7 +744,7 @@ export default function Home({ setActive2 }) {
                 </div>
                 <div className="p-2">
                   <div className='text-[12px] md:text-[18px] line-clamp-1'>{item.title}</div>
-                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>${item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>$ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
+                  <div className='flex gap-2 items-center'><span className='font-semibold line-through text-gray-600 text-[12px] md:text-[18px]'>₹{item.oldprice}</span><span className='font-semibold text-[10px] md:text-[22px] text-red-600'>₹ {item.price}</span><span className='font-semibold text-[8px] md:text-[18px]'>-{item.discount}%</span></div>
                 </div>
               </div>
             ))

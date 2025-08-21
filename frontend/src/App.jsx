@@ -14,6 +14,10 @@ import 'react-toastify/dist/ReactToastify.css';
 import ProductRead from './adminpanel/ProductRead'
 import ProductUpdate from './adminpanel/ProductUpdate'
 import Addtocart from './component/Addtocart'
+import AllpaneRoute from './adminpanel/AllpaneRoute'
+import HomeCreate from './adminpanel/HomeCreate'
+import HomeRead from './adminpanel/HomeRead'
+import HomeUpdate from './adminpanel/HomeUpdate'
 
 export default function App() {
   const router = createBrowserRouter([
@@ -65,6 +69,22 @@ export default function App() {
     {
       path: '/edit/:id',
       element: <ProductUpdate />
+    },
+    {
+      path: '/allpaneroute',
+      element: <AllpaneRoute />
+    },
+    {
+      path: '/homecreate',
+      element: <HomeCreate />
+    },
+    {
+      path: '/homeread',
+      element: <HomeRead />
+    },
+    {
+      path: "/edithome/:id",
+      element: <HomeUpdate />
     }
   ])
 
